@@ -34,6 +34,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if HotKeyCenter.shared.register(.grid, action: { [weak self] in self?.grid.toggle() }) {
             available.insert(Shortcut.grid.letter)
         }
+        for (index, shortcut) in Shortcut.desktops.enumerated() {
+            if HotKeyCenter.shared.register(shortcut, action: { [weak self] in self?.desktops.jump(toNumber: index + 1) }) {
+                available.insert(shortcut.letter)
+            }
+        }
         let menuBar = MenuBarController(
             desktops: desktops,
             availableShortcuts: available,

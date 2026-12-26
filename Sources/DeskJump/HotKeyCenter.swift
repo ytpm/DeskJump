@@ -5,7 +5,7 @@ import Carbon.HIToolbox
 struct Shortcut {
     /// The physical key, so it also works with a Hebrew keyboard layout.
     let keyCode: Int
-    /// The letter shown in menus.
+    /// The letter or digit shown in menus.
     let letter: String
 
     /// Every DeskJump shortcut uses Control + Option.
@@ -17,6 +17,20 @@ struct Shortcut {
     static let jump = Shortcut(keyCode: kVK_ANSI_J, letter: "j")
     /// Opens the window grid.
     static let grid = Shortcut(keyCode: kVK_ANSI_G, letter: "g")
+
+    /// Jump straight to desktops 1 to 9, in order. The digits are listed because their key codes are not in sequence.
+    static let desktops: [Shortcut] = [
+        kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5, kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9,
+    ].enumerated().map { Shortcut(keyCode: $1, letter: "\($0 + 1)") }
+
+    /// The shortcut that jumps to a desktop, or nil past desktop 9.
+    static func desktop(_ number: Int) -> Shortcut? {
+        guard desktops.indices.contains(number - 1) else {
+            Log.app.debug("Desktop \(number) has no shortcut")
+            return nil
+        }
+        return desktops[number - 1]
+    }
 }
 
 /// Registers system-wide shortcuts. This needs no permission.

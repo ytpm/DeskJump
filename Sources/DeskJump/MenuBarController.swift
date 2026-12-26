@@ -65,7 +65,8 @@ final class MenuBarController: NSObject, NSMenuDelegate {
                 menu.addItem(.sectionHeader(title: desktop.displayName))
                 lastDisplayID = desktop.displayID
             }
-            let item = makeItem(desktop.name) { [actions] in actions.jump(desktop) }
+            let shortcut = Shortcut.desktop(desktop.number)
+            let item = makeItem(desktop.name, shortcut: shortcut) { [actions] in actions.jump(desktop) }
             item.state = desktop.isVisible ? .on : .off
             menu.addItem(item)
         }

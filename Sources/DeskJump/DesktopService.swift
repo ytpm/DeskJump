@@ -138,6 +138,17 @@ final class DesktopService {
         onChange?()
     }
 
+    /// Jumps to the desktop with this number, or beeps if there is none.
+    func jump(toNumber number: Int) {
+        // Looked up on every press, because desktops can be added, removed or reordered at any time.
+        guard let desktop = desktops().first(where: { $0.number == number }) else {
+            Log.desktops.info("There is no desktop \(number) to jump to")
+            NSSound.beep()
+            return
+        }
+        jump(to: desktop)
+    }
+
     /// Jumps to a desktop and focuses its front window.
     func jump(to desktop: Desktop) {
         Log.desktops.info("Jump to desktop \(desktop.number) requested")

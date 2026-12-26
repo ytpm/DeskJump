@@ -4,6 +4,16 @@ All notable changes to DeskJump, newest first. Everything up to the first commit
 before the project was in git, so that part was written afterwards from the record of the work.
 The numbers come from test runs on macOS 27.2 with three screens and five desktops.
 
+## [Unreleased]
+
+### Number shortcuts - 2026-12-26
+
+**Added**
+- Control + Option + 1 to 9 jumps straight to that desktop, on any screen (`HotKeyCenter.swift`,
+  `AppDelegate.swift`). The numbers match Mission Control, so they follow a desktop's position, not its name.
+  A number with no desktop beeps (`DesktopService.swift`).
+- The menu shows each desktop's shortcut next to its name (`MenuBarController.swift`).
+
 ## [0.1.0] - 2026-12-25
 
 ### 4. Names that move with Mission Control
