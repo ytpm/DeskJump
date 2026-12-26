@@ -2,6 +2,8 @@
 
 A small menu bar app for macOS that gives your desktops (Spaces) names and lets you jump straight to them.
 
+![Animated demo: a desktop is renamed to "Design" from the menu bar, the names show in Mission Control, Control + Option + a number jumps between desktops, and a window is placed by dragging across a grid](docs/demo.gif)
+
 ## What it does
 
 - **Names your desktops.** The current desktop's name shows in the menu bar, and names are kept between restarts.
